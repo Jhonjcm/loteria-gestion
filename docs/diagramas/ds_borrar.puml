@@ -1,0 +1,27 @@
+@startuml Diagrama de Secuencia - Borrar Número de Lotería
+
+actor Administrador as admin
+participant "main.py\n(UI)" as ui
+participant "ServicioLoteria" as servicio
+participant "RepositorioLoteria" as repo
+
+admin -> ui : Selecciona opción 3\n(Borrar)
+ui -> admin : Solicita ID
+admin -> ui : Ingresa ID
+
+ui -> servicio : borrar_numero(id)
+servicio -> repo : borrar(id)
+
+alt Número no encontrado
+    repo --> servicio : False
+    servicio --> ui : False
+    ui --> admin : "No se encontró el número"
+else Número encontrado
+    repo -> repo : Elimina del diccionario
+    repo -> repo : Guarda en archivo JSON
+    repo --> servicio : True
+    servicio --> ui : True
+    ui --> admin : "Borrado exitosamente"
+end
+
+@enduml

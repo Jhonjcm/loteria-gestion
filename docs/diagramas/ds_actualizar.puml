@@ -1,0 +1,42 @@
+@startuml Diagrama de Secuencia - Actualizar Número de Lotería
+
+actor Administrador as admin
+participant "main.py\n(UI)" as ui
+participant "ServicioLoteria" as servicio
+participant "RepositorioLoteria" as repo
+
+admin -> ui : Selecciona opción 2\n(Actualizar)
+ui -> admin : Solicita ID
+admin -> ui : Ingresa ID
+
+ui -> servicio : obtener_numero(id)
+servicio -> repo : obtener(id)
+
+alt Número no encontrado
+    repo --> servicio : None
+    servicio --> ui : None
+    ui --> admin : "No se encontró el número"
+else Número encontrado
+    repo --> servicio : número existente
+    servicio --> ui : número existente
+    ui --> admin : Muestra datos actuales\ny solicita nuevos valores
+    admin -> ui : Ingresa nuevos valores
+
+    ui -> servicio : actualizar_numero(id, **campos)
+    servicio -> repo : actualizar(id, **campos)
+    repo -> repo : Modifica campos
+    repo -> repo : Valida con __post_init__()
+
+    alt Datos inválidos
+        repo --> servicio : ValueError
+        servicio --> ui : ValueError
+        ui --> admin : Muestra error
+    else Datos válidos
+        repo -> repo : Guarda en archivo JSON
+        repo --> servicio : número actualizado
+        servicio --> ui : número actualizado
+        ui --> admin : "Actualizado exitosamente"
+    end
+end
+
+@enduml

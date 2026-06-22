@@ -1,0 +1,22 @@
+@startuml Diagrama de Secuencia - Listar Números de Lotería
+
+actor Administrador as admin
+participant "main.py\n(UI)" as ui
+participant "ServicioLoteria" as servicio
+participant "RepositorioLoteria" as repo
+
+admin -> ui : Selecciona opción 4\n(Listar)
+
+ui -> servicio : listar_numeros()
+servicio -> repo : listar()
+repo --> servicio : lista de números
+
+alt Lista vacía
+    servicio --> ui : lista vacía
+    ui --> admin : "No hay números registrados"
+else Hay números
+    servicio --> ui : lista de números
+    ui --> admin : Muestra tabla con\nID, Número, Serie,\nFecha, Premio, Ganador
+end
+
+@enduml

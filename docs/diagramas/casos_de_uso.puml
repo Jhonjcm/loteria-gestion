@@ -1,0 +1,24 @@
+@startuml Casos de Uso - Sistema de Gestión de Lotería
+
+left to right direction
+skinparam actorStyle awesome
+
+actor "Administrador" as admin
+
+rectangle "Sistema de Gestión de Lotería" {
+    usecase "Registrar número\nde lotería" as UC1
+    usecase "Actualizar número\nde lotería" as UC2
+    usecase "Borrar número\nde lotería" as UC3
+    usecase "Listar números\nde lotería" as UC4
+    usecase "Validar datos\ndel número" as UC5
+}
+
+admin --> UC1
+admin --> UC2
+admin --> UC3
+admin --> UC4
+
+UC1 ..> UC5 : <<include>>
+UC2 ..> UC5 : <<include>>
+
+@enduml
